@@ -1,12 +1,37 @@
 # CourseView
 
-A Chrome extension that brings course materials, upcoming work and grades together inside USC’s Brightspace® site. Customize the dashboard, change the theme or open a course directly from the extension.
+A Chrome extension that puts USC course materials, deadlines and grades in one view inside Brightspace, the site USC uses for classes.
 
-**Developer alpha · Manifest V3 · USC only**
+Status: Active, version 0.1.0. USC only.
 
-## Build and try it
+<!-- Screenshot: the Brightspace home page with CourseView on, showing the To Do list and course cards. Use a test account, or blur names, grades and course titles. Save it as docs/dashboard.png and replace this comment with ![CourseView on the Brightspace home page](docs/dashboard.png) -->
 
-Use Node.js 24 and npm from the repository root.
+## What it does
+
+- Lists upcoming assignments and quizzes from every class, sorted by due date.
+- Shows grades with a running total for each class.
+- Downloads a class's files with their folders.
+- Lets you rename or hide classes and jump between them.
+- Changes how Brightspace looks, with nine color themes, dark mode and custom colors.
+
+## How it works
+
+TypeScript and React, built with Vite as a Manifest V3 extension.
+
+| Path | Contents |
+| --- | --- |
+| `src/content` | Everything added to Brightspace pages, including the theme (`brightspaceSkin`) |
+| `src/background` | Service worker that loads and caches course data |
+| `src/lib/brightspace` | Brightspace client, deadline rules and grade calculations |
+| `src/setup`, `src/popup`, `src/settings` | Setup page, toolbar popup and settings |
+
+- **No server.** The extension uses the Brightspace session you are already signed in to. Data is cached in the browser.
+- **Few permissions.** It asks for `storage`, `alarms` and `https://brightspace.usc.edu/*`.
+- **Grades follow Brightspace.** The running total uses the weights Brightspace publishes, and falls back to points when there are none.
+
+## Run locally
+
+You need Node.js 24 and npm.
 
 ```sh
 npm ci
@@ -14,12 +39,21 @@ npm test
 npm run build
 ```
 
-Open `chrome://extensions`, enable Developer mode, choose **Load unpacked** and select `dist/`. Open the extension’s options to configure the layout. Use a test account or a browser profile you control.
+Then load it in Chrome:
 
-## Scope and privacy
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Choose **Load unpacked** and select the `dist` folder.
+3. Open the extension's options to set it up.
 
-The [manifest](manifest.config.ts) requests storage, alarms and access to `https://brightspace.usc.edu/*`. The extension uses your existing signed-in session to load coursework. It can read grades and assignments, cache data locally and download files you select. Keep downloaded coursework, page captures and session data out of Git.
+No keys or environment variables are needed.
 
-The grade view depends on the structure of the course and the pages your instructor makes available. Check official grades in the original site. This is a developer build with course downloads enabled. It is separate from any store listing.
+## Contributing
 
-CourseView is independent of USC and D2L. Brightspace is a registered trademark of D2L Corporation.
+- Deadline and grade rules are in `src/lib/brightspace`, with tests in `src/tests`.
+- Color themes are in `src/lib/theme.ts`.
+- To try another school, start with the address in `src/lib/config.ts` and the permissions in `manifest.config.ts`. Only USC has been set up.
+- Run `npm test` and `npm run build` before opening a pull request. Never commit downloaded coursework, page captures or session data.
+
+---
+
+Independent of USC and D2L. Brightspace is a trademark of D2L Corporation. Check official grades in Brightspace. `package.json` lists the MIT license; a license file has not been added yet.
