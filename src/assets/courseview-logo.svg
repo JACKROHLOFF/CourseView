@@ -1,0 +1,18 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="courseview-bg" x1="20" y1="12" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF4444"/>
+      <stop offset="0.55" stop-color="#B91C1C"/>
+      <stop offset="1" stop-color="#7F1D1D"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#courseview-bg)"/>
+  <path d="M31 35C31 29.477 35.477 25 41 25H87C92.523 25 97 29.477 97 35V93C97 98.523 92.523 103 87 103H41C35.477 103 31 98.523 31 93V35Z" fill="#FFF7ED" fill-opacity="0.18"/>
+  <path d="M40 43C40 39.686 42.686 37 46 37H82C85.314 37 88 39.686 88 43V84C88 87.314 85.314 90 82 90H46C42.686 90 40 87.314 40 84V43Z" fill="#FFF7ED"/>
+  <path d="M50 51H71" stroke="#B91C1C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 65H78" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 79H64" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M72 78C79.18 78 85 72.18 85 65C85 57.82 79.18 52 72 52C64.82 52 59 57.82 59 65C59 72.18 64.82 78 72 78Z" fill="#DC2626"/>
+  <path d="M66 65.5L70.25 69.75L78.5 60.75" stroke="#FFF7ED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 24L106 104" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="5" stroke-linecap="round"/>
+</svg>

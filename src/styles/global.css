@@ -1,0 +1,1763 @@
+@import "./disclosure.css";
+
+:root {
+  color-scheme: light;
+
+  /*
+   * Themed tokens: light defaults. PopupApp writes the resolved light or dark
+   * values from src/lib/theme.ts inline on <html>.
+   */
+  --courseview-background-primary: #efe9e0;
+  --courseview-background-surface: #ffffff;
+  --courseview-background-elevated: #ffffff;
+  --courseview-background-subtle: #f1ede7;
+  --courseview-background-overlay: rgba(33, 29, 25, 0.4);
+  --courseview-text-primary: #211d19;
+  --courseview-text-secondary: #4a453e;
+  --courseview-text-muted: #5f584f;
+  --courseview-text-on-accent: #ffffff;
+  --courseview-border-subtle: #ece6dd;
+  --courseview-border-default: #ece6dd;
+  --courseview-border-strong: #ddd5c8;
+  --courseview-action-primary-bg: #990000;
+  --courseview-action-primary-hover: #730000;
+  --courseview-action-primary-active: #5c0000;
+  --courseview-action-primary-disabled: #d4a8a0;
+  --courseview-action-primary-disabled-text: #fff7f8;
+  --courseview-action-secondary-bg: #ffffff;
+  --courseview-action-secondary-hover: #f1ede7;
+  --courseview-action-secondary-active: #e8e2d8;
+  --courseview-action-secondary-disabled: #f1ede7;
+  --courseview-focus-ring: rgba(153, 0, 0, 0.22);
+  --courseview-focus-outline: #990000;
+  --courseview-accent-ink: #990000;
+  --courseview-link-primary: #990000;
+  --courseview-link-hover: #730000;
+  --courseview-accent-highlight: #ffcc00;
+  --courseview-accent-highlight-soft: #fff0bf;
+  --courseview-accent-highlight-text: #6e5200;
+  --courseview-accent-soft: #f7eae8;
+  --courseview-status-success-bg: #e4f3ea;
+  --courseview-status-success-text: #16693a;
+  --courseview-status-success-border: #b7dfc5;
+  --courseview-status-warning-bg: #fdf3d2;
+  --courseview-status-warning-text: #8a6100;
+  --courseview-status-warning-border: #f0dfa0;
+  --courseview-status-danger-bg: #fbeae8;
+  --courseview-status-danger-text: #a92318;
+  --courseview-status-danger-border: #ecccc8;
+  --courseview-shadow-sm: 0 1px 3px rgba(33, 29, 25, 0.05);
+  --courseview-shadow-md: 0 1px 3px rgba(33, 29, 25, 0.05);
+  --courseview-shadow-lg: 0 1px 3px rgba(33, 29, 25, 0.05);
+  --courseview-panel-bg: #ffffff;
+
+  --cp-glass-tint: rgba(255, 255, 255, 0.82);
+  --cp-glass-tint-strong: rgba(255, 255, 255, 0.9);
+  --cp-solid-tint: #ffffff;
+  --cp-glass-fill: rgba(255, 255, 255, 0.55);
+  --cp-glass-fill-hover: rgba(255, 255, 255, 0.8);
+  --cp-glass-rim: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 38%, rgba(120, 100, 80, 0.14) 62%, rgba(255, 255, 255, 0.7));
+  --cp-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --cp-glass-shadow: 0 1px 2px rgba(33, 29, 25, 0.06), 0 8px 28px rgba(33, 29, 25, 0.1);
+
+  --cp-glass-blur: 22px;
+  --cp-glass-saturate: 180%;
+  --cp-surface: var(--cp-glass-tint);
+  --cp-fill: var(--cp-glass-fill);
+  --cp-fill-hover: var(--cp-glass-fill-hover);
+  --cp-surface-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+  /* A popup has no page behind it, so the glass reads against this. */
+  --cp-popup-backdrop:
+    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--courseview-action-primary-bg) 22%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 100% 30%, color-mix(in srgb, var(--courseview-accent-highlight) 30%, transparent), transparent 65%),
+    radial-gradient(100% 70% at 30% 100%, color-mix(in srgb, var(--courseview-action-primary-bg) 12%, transparent), transparent 70%),
+    var(--courseview-background-primary);
+
+  /* Short names used by older selectors, all following the themed tokens. */
+  --cardinal: var(--courseview-action-primary-bg);
+  --cardinal-dark: var(--courseview-action-primary-hover);
+  --cardinal-soft: var(--courseview-accent-soft);
+  --gold: var(--courseview-accent-highlight);
+  --gold-soft: var(--courseview-accent-highlight-soft);
+  --gold-text: var(--courseview-accent-highlight-text);
+  --canvas: var(--courseview-background-primary);
+  --tile: var(--courseview-background-surface);
+  --text: var(--courseview-text-primary);
+  --muted: var(--courseview-text-muted);
+  --line: var(--courseview-border-default);
+  --success: var(--courseview-status-success-text);
+  --success-bg: var(--courseview-status-success-bg);
+  --danger: var(--courseview-status-danger-text);
+  --danger-bg: var(--courseview-status-danger-bg);
+  --warn: var(--courseview-status-warning-text);
+  --warn-bg: var(--courseview-status-warning-bg);
+  --neutral-bg: var(--courseview-background-subtle);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 12px;
+  --shadow: var(--courseview-shadow-sm);
+
+  --courseview-bg: var(--courseview-background-primary);
+  --courseview-surface: var(--courseview-background-surface);
+  --courseview-surface-2: var(--courseview-background-subtle);
+  --courseview-border: var(--courseview-border-default);
+  --courseview-text: var(--courseview-text-primary);
+  --courseview-text-dim: var(--courseview-text-secondary);
+  --courseview-text-mute: var(--courseview-text-muted);
+  --courseview-cardinal: var(--courseview-action-primary-bg);
+  --courseview-cardinal-hover: var(--courseview-action-primary-hover);
+  --courseview-gold: var(--courseview-accent-highlight);
+  --courseview-gold-soft: var(--courseview-accent-highlight-soft);
+  --courseview-primary-button-text: var(--courseview-text-on-accent);
+  --courseview-accent-text: var(--courseview-text-primary);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+:root[data-cp-material="solid"] {
+  --cp-surface: var(--cp-solid-tint);
+  --cp-fill: var(--courseview-background-subtle);
+  --cp-fill-hover: var(--courseview-action-secondary-hover);
+  --cp-surface-filter: none;
+  --cp-popup-backdrop: var(--courseview-background-primary);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --cp-surface: var(--cp-solid-tint);
+    --cp-surface-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --cp-surface: var(--cp-solid-tint);
+    --cp-surface-filter: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 320px;
+  height: auto;
+  min-height: 0;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--cardinal);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--cardinal);
+  font-size: 0.68rem;
+  font-weight: 800;
+  border-radius: 7px;
+  padding: 0.14rem 0.4rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gap: 8px;
+  }
+}
+
+/* ─── Settings Panel (sp-*) ──────────────────────────────────────── */
+
+.sp-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ── Accordion ─────────────────────────────────────────────────────── */
+
+.sp-accordion {
+  border: none;
+  border-radius: var(--radius);
+  background: var(--tile);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.sp-accordion:hover {
+  border-color: transparent;
+}
+
+.sp-accordion--open {
+  border-color: transparent;
+}
+
+.sp-accordion-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  gap: 0.75rem;
+  user-select: none;
+  transition: background var(--cp-dur-fade) var(--cp-fade);
+}
+
+.sp-accordion-header:hover {
+  background: var(--neutral-bg);
+}
+
+.sp-accordion-header:focus-visible {
+  outline: 2px solid rgba(153, 0, 0, 0.22);
+  outline-offset: -2px;
+}
+
+.sp-accordion-title {
+  flex: 1 1 auto;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* ── Accordion body ────────────────────────────────────────────────── */
+
+.sp-accordion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.15rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Toggle row (inline switch) ────────────────────────────────────── */
+
+.sp-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sp-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--cp-dur-fade) var(--cp-fade);
+  user-select: none;
+}
+
+.sp-toggle-row:hover {
+  background: var(--neutral-bg);
+  box-shadow: none;
+}
+
+.sp-toggle-row.sp-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.sp-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sp-toggle-label {
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sp-toggle-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* ── Toggle switch (iOS style) ─────────────────────────────────────── */
+
+.sp-switch-track {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cfc7bb;
+  box-shadow: inset 0 1px 2px rgba(33, 29, 25, 0.12);
+  transition: background var(--cp-dur-fade) var(--cp-fade);
+  cursor: pointer;
+}
+
+.sp-switch-track[data-checked="true"] {
+  background: var(--cardinal);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.sp-switch-track[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.sp-switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sp-switch-input:focus-visible + .sp-switch-thumb {
+  box-shadow: 0 0 0 2px var(--tile),
+              0 0 0 4px rgba(153, 0, 0, 0.22);
+}
+
+.sp-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(33, 29, 25, 0.18);
+  /* A toggle snapping on is one of the two places motion may overshoot. */
+  transition: transform var(--cp-dur-drop) var(--cp-spring-drop);
+  pointer-events: none;
+}
+
+.sp-switch-track[data-checked="true"] .sp-switch-thumb {
+  transform: translateX(18px);
+}
+
+/* ── Pill action buttons ───────────────────────────────────────────── */
+
+.sp-pill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 2px;
+}
+
+.sp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    color var(--cp-dur-fade) var(--cp-fade),
+    border-color var(--cp-dur-fade) var(--cp-fade);
+}
+
+.sp-pill-btn:hover:not(:disabled) {
+  border-color: var(--line);
+  color: var(--text);
+  background: var(--neutral-bg);
+}
+
+.sp-pill-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Fine print ────────────────────────────────────────────────────── */
+
+.sp-fine-print {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding-left: 2px;
+}
+
+/* ── Health chip ───────────────────────────────────────────────────── */
+
+.sp-health-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.95rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-bg);
+  font-size: 0.88rem;
+}
+
+.sp-health-chip.good {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.sp-health-chip.warning {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.sp-health-chip svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: inherit;
+}
+
+.sp-health-chip span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sp-health-chip strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.sp-health-chip small {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: inherit;
+  opacity: 0.9;
+}
+
+/* ─── Compact overrides (popup ≈ 320px) ──────────────────────────── */
+
+.sp-compact {
+  gap: 4px;
+}
+
+.sp-compact .sp-accordion {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  background: transparent;
+}
+
+.sp-compact .sp-accordion--open {
+  background: var(--tile);
+  box-shadow: var(--shadow);
+}
+
+.sp-compact .sp-accordion-header {
+  min-height: 36px;
+  padding: 0.4rem 0.6rem;
+  gap: 0.5rem;
+}
+
+.sp-compact .sp-accordion-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.sp-compact .sp-accordion-body {
+  padding: 0.1rem 0.6rem 0.6rem;
+  gap: 0.35rem;
+}
+
+.sp-compact .sp-toggle-row {
+  padding: 0.3rem 0.3rem;
+  gap: 8px;
+}
+
+.sp-compact .sp-toggle-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.sp-compact .sp-toggle-detail {
+  font-size: 0.72rem;
+}
+
+.sp-compact .sp-fine-print {
+  font-size: 0.72rem;
+}
+
+.sp-compact .sp-pill-btn {
+  padding: 0.28rem 0.7rem;
+  font-size: 0.74rem;
+}
+
+.sp-compact .sp-health-chip {
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+
+.sp-compact .sp-health-chip strong {
+  font-size: 0.78rem;
+}
+
+.sp-compact .sp-health-chip small {
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+/* Smaller switch so the control does not dominate a 320px row. */
+.sp-compact .sp-switch-track {
+  width: 34px;
+  height: 20px;
+}
+
+.sp-compact .sp-switch-thumb {
+  width: 16px;
+  height: 16px;
+}
+
+.sp-compact .sp-switch-track[data-checked="true"] .sp-switch-thumb {
+  transform: translateX(14px);
+}
+
+/* ─── Legacy class-names still referenced ────────────────────────── */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.52rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cardinal);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background var(--cp-dur-fade) var(--cp-fade);
+}
+
+.primary-button:hover {
+  background: var(--cardinal-dark);
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.primary-button:active {
+  filter: none;
+  background: #5c0000;
+}
+
+.secondary-button,
+.theme-choice,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.secondary-button {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    border-color var(--cp-dur-fade) var(--cp-fade),
+    color var(--cp-dur-fade) var(--cp-fade);
+}
+
+.secondary-button:hover,
+.theme-choice:hover,
+.icon-button:hover {
+  border-color: var(--line);
+  color: var(--text);
+  background: var(--neutral-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.settings-note {
+  margin: 0;
+  color: var(--courseview-text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--courseview-text-primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-mode-button,
+.theme-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 10px;
+  background: var(--courseview-action-secondary-bg);
+  color: var(--courseview-text-primary);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.theme-mode-button:hover,
+.theme-open-button:hover {
+  border-color: var(--courseview-border-strong);
+  color: var(--courseview-action-primary-bg);
+  background: var(--courseview-action-secondary-hover);
+}
+
+.theme-mode-button.is-active,
+.theme-open-button.is-active {
+  border-color: var(--courseview-border-strong);
+  background: var(--courseview-background-subtle);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--courseview-focus-ring) 26%, transparent);
+}
+
+.theme-current {
+  color: var(--courseview-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.theme-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 12px;
+  background: var(--courseview-background-subtle);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.theme-choice {
+  justify-content: flex-start;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.theme-choice.is-active {
+  border-color: var(--courseview-border-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--courseview-focus-ring) 26%, transparent);
+}
+
+.tier-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 10px;
+  background: var(--courseview-background-surface);
+  color: var(--courseview-text-primary);
+}
+
+.tier-choice input[type="radio"] {
+  margin-top: 2px;
+  accent-color: var(--courseview-focus-ring);
+}
+
+.tier-choice span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tier-choice strong {
+  font-size: 13px;
+}
+
+.tier-choice small {
+  color: var(--courseview-text-secondary);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--courseview-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-field input[type="number"] {
+  width: 100%;
+  max-width: 220px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 8px;
+  background: var(--courseview-background-surface);
+  color: var(--courseview-text-primary);
+  font-size: 13px;
+}
+
+.storage-health-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 8px;
+  background: var(--courseview-background-surface);
+  color: var(--courseview-text-primary);
+}
+
+.storage-health-card.good {
+  border-color: var(--courseview-status-success-border, #86efac);
+  background: var(--courseview-status-success-bg, #eafaf1);
+}
+
+.storage-health-card.warning {
+  border-color: var(--courseview-status-warning-border, #f7cb6b);
+  background: var(--courseview-status-warning-bg, #fff7e6);
+}
+
+.storage-health-card.neutral {
+  background: var(--courseview-background-surface);
+}
+
+.storage-health-card svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--courseview-action-primary-bg);
+}
+
+.storage-health-card span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.storage-health-card strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.storage-health-card small {
+  color: var(--courseview-text-secondary);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.debug-section {
+  gap: 8px;
+}
+
+.debug-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 999px;
+  background: var(--courseview-action-secondary-bg);
+  color: var(--courseview-text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.debug-toggle-button:hover,
+.debug-toggle-button.is-active {
+  border-color: var(--courseview-border-strong);
+  background: var(--courseview-action-secondary-hover);
+  color: var(--courseview-action-primary-bg);
+}
+
+.debug-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--tile);
+  box-shadow: var(--shadow);
+}
+
+.debug-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.debug-metric-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #faf8f5;
+}
+
+.debug-metric-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--courseview-action-primary-bg);
+}
+
+.debug-metric-card span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.debug-metric-card small {
+  color: var(--courseview-text-muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.debug-metric-card strong {
+  color: var(--courseview-text-primary);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.debug-metric-card em {
+  color: var(--courseview-text-secondary);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.debug-log-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diagnostic-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 10px;
+  background: var(--courseview-background-subtle);
+}
+
+.diagnostic-retry {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.theme-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--courseview-border-strong);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.sp-palette-body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.sp-palette-body .sp-reset-link {
+  align-self: flex-end;
+}
+
+.sp-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sp-palette-swatch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--courseview-border-default);
+  border-radius: 8px;
+  background: var(--courseview-background-surface);
+  color: var(--courseview-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sp-palette-swatch--active {
+  border-color: var(--courseview-action-primary-bg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--courseview-action-primary-bg) 20%, transparent);
+  color: var(--courseview-text-primary);
+}
+
+.sp-palette-swatch .theme-swatch {
+  width: 16px;
+  height: 16px;
+}
+
+.sp-custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--courseview-text-secondary);
+  font-size: 12px;
+}
+
+.sp-custom-color input[type="color"] {
+  width: 42px;
+  height: 28px;
+}
+
+.sp-reset-link {
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--courseview-action-primary-bg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+
+
+.color-field input[type="color"] {
+  width: 64px;
+  height: 42px;
+  padding: 4px;
+}
+
+.popup-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  max-height: 480px;
+  overflow: auto;
+  padding: 8px;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Holds the popup's height while settings load (four closed sections). */
+.popup-loading {
+  min-height: 156px;
+}
+
+.popup-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  padding: 0.45rem 0.7rem;
+  border-bottom: none;
+  background: var(--cardinal);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.popup-head h1 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.popup-open {
+  flex-shrink: 0;
+  padding: 0.15rem 0.35rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--cp-dur-fade) var(--cp-fade);
+}
+
+.popup-open:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.popup-open:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 1px;
+}
+
+.popup-status {
+  margin: 0;
+  padding: 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.primary-button:disabled {
+  opacity: 1;
+  background: var(--courseview-action-primary-disabled);
+  color: var(--courseview-action-primary-disabled-text);
+  border-color: transparent;
+  cursor: wait;
+  transform: none;
+}
+
+.status-copy {
+  color: var(--courseview-text-secondary);
+  font-size: 13px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cp-status-inspector label { display: grid; gap: 4px; margin: 10px 0; }
+.cp-status-inspector .cp-select-field > label { display: block; margin: 0; }
+.cp-status-inspector p { overflow-wrap: anywhere; }
+
+/* ===================================================================== *
+ * Liquid Glass (2.6) for the toolbar popup
+ * ===================================================================== */
+
+html,
+body,
+#root {
+  background: var(--cp-popup-backdrop);
+}
+
+.popup-shell {
+  background: transparent;
+}
+
+.popup-head {
+  position: relative;
+  background: color-mix(in srgb, var(--courseview-action-primary-bg) 88%, transparent);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 18px color-mix(in srgb, var(--courseview-action-primary-bg) 28%, transparent);
+  -webkit-backdrop-filter: var(--cp-surface-filter);
+  backdrop-filter: var(--cp-surface-filter);
+  color: var(--courseview-text-on-accent);
+}
+
+.popup-head h1,
+.popup-open:hover {
+  color: var(--courseview-text-on-accent);
+}
+
+.popup-head .mark {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: var(--courseview-text-on-accent);
+}
+
+.sp-accordion,
+.sp-compact .sp-accordion {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  background: var(--cp-surface);
+  box-shadow: var(--cp-glass-highlight), var(--cp-glass-shadow);
+  -webkit-backdrop-filter: var(--cp-surface-filter);
+  backdrop-filter: var(--cp-surface-filter);
+}
+
+.sp-accordion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--cp-glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.sp-accordion-header:hover {
+  background: var(--cp-fill);
+}
+
+.sp-accordion-body {
+  border-top-color: color-mix(in srgb, var(--courseview-border-default) 70%, transparent);
+}
+
+.sp-accordion-header:focus-visible,
+.popup-shell :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: -2px;
+}
+
+.popup-head .popup-open:focus-visible {
+  outline-color: rgba(255, 255, 255, 0.85);
+  outline-offset: 1px;
+}
+
+.sp-switch-track {
+  background: color-mix(in srgb, var(--courseview-text-muted) 45%, transparent);
+}
+
+.sp-switch-thumb {
+  background: #ffffff;
+}
+
+.sp-switch-input:focus-visible + .sp-switch-thumb {
+  box-shadow: 0 0 0 2px var(--courseview-background-surface), 0 0 0 4px var(--courseview-focus-outline);
+}
+
+.settings-note {
+  color: var(--courseview-text-secondary);
+}
+
+.debug-metric-card {
+  background: var(--cp-fill);
+}
+
+/* Appearance: segmented radio groups */
+
+.sp-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sp-choice-row legend {
+  float: left;
+  padding: 0;
+}
+
+.sp-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--courseview-background-subtle) 80%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--courseview-text-primary) 10%, transparent);
+}
+
+.sp-segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--courseview-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    color var(--cp-dur-fade) var(--cp-fade),
+    box-shadow var(--cp-dur-fade) var(--cp-fade);
+}
+
+.sp-segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sp-segment--active {
+  background: var(--cp-glass-tint-strong);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 60%, transparent),
+    var(--cp-glass-highlight),
+    0 1px 3px color-mix(in srgb, var(--courseview-text-primary) 14%, transparent);
+  color: var(--courseview-text-primary);
+}
+
+.sp-segment:has(input:focus-visible) {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: 1px;
+}
+
+.sp-choice-note {
+  margin: 4px 0 0;
+  color: var(--courseview-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* --- Settings: groups, palette, theme preview, legend ----------------- */
+
+.sp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.sp-group + .sp-group {
+  margin-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--courseview-border-default) 60%, transparent);
+}
+
+.sp-group-title {
+  margin: 0;
+  color: var(--courseview-text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sp-choice-row {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* A row that wraps keeps its control on the right edge. */
+.sp-choice-row .sp-segmented {
+  margin-left: auto;
+}
+
+.sp-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.sp-palette .sp-palette-grid {
+  margin-top: 0;
+}
+
+.sp-palette-swatch {
+  border: 0;
+  border-radius: 10px;
+  background: var(--cp-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 55%, transparent);
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    box-shadow var(--cp-dur-settle) var(--cp-spring-settle),
+    transform var(--cp-dur-settle) var(--cp-spring-settle);
+}
+
+.sp-palette-swatch:hover {
+  background: var(--cp-fill-hover);
+}
+
+.sp-palette-swatch:active {
+  transform: scale(0.95);
+  transition-duration: var(--cp-dur-fade), var(--cp-dur-press), var(--cp-dur-press);
+  transition-timing-function: var(--cp-fade), var(--cp-spring-press), var(--cp-spring-press);
+}
+
+.sp-palette-swatch--active {
+  box-shadow:
+    inset 0 0 0 1.5px var(--courseview-action-primary-bg),
+    0 0 0 3px color-mix(in srgb, var(--courseview-action-primary-bg) 18%, transparent);
+}
+
+.sp-palette-swatch .theme-swatch {
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.sp-custom-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sp-custom-colors .sp-custom-color {
+  margin-top: 0;
+  padding: 5px 6px 5px 10px;
+  border-radius: 10px;
+  background: var(--cp-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 55%, transparent);
+}
+
+.sp-custom-colors .sp-custom-color input[type="color"] {
+  width: 34px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sp-palette .sp-reset-link {
+  align-self: flex-end;
+  margin-top: 0;
+}
+
+.sp-theme-preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 84px;
+  overflow: hidden;
+  padding: 0 14px 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 55%, transparent);
+  transition: background-color var(--cp-dur-fade) var(--cp-fade);
+}
+
+.sp-theme-preview-band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  opacity: 0.9;
+}
+
+.sp-theme-preview-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+}
+
+.sp-theme-preview-card > span:nth-child(1) {
+  width: 58%;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.sp-theme-preview-card > span:nth-child(2) {
+  grid-row: 2;
+  width: 36%;
+  height: 5px;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+.sp-theme-preview-card > .sp-theme-preview-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 38px;
+  height: 16px;
+  border-radius: 999px;
+}
+
+.sp-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--cp-fill);
+  color: var(--courseview-text-secondary);
+  font-size: 0.72rem;
+  list-style: none;
+}
+
+.sp-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sp-legend-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* ── Theme studio (sliders, colors, saved themes) ──────────────────── */
+
+.sp-pill-btn--wide {
+  justify-content: center;
+  width: 100%;
+}
+
+.sp-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.3rem 0;
+}
+
+.sp-slider-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sp-slider-head .sp-toggle-label {
+  flex: 1 1 auto;
+}
+
+.sp-slider-value {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-slider-reset {
+  margin-top: 0;
+}
+
+/* One quiet track; the thumb is the only raised part. */
+.sp-slider {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--courseview-action-primary-bg);
+  cursor: pointer;
+}
+
+.sp-slider:focus-visible {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.sp-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0.2rem 0;
+}
+
+.sp-color-row .sp-reset-link {
+  margin-top: 0;
+}
+
+.sp-theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-theme-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.35rem 0.3rem;
+  border-radius: var(--radius-sm);
+}
+
+.sp-theme-item:hover {
+  background: var(--neutral-bg);
+}
+
+.sp-theme-item .sp-reset-link {
+  margin-top: 0;
+}
+
+.sp-theme-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-theme-save {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sp-text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.sp-text-input::placeholder {
+  color: var(--muted);
+}
+
+.sp-text-input:focus-visible {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: 1px;
+}
+
+/* ── In-page theme editor (a docked side panel on Brightspace) ─────── */
+
+.cp-editor {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 24px));
+  border-radius: var(--radius);
+  background: var(--canvas);
+  box-shadow: var(--courseview-shadow-lg), 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.cp-editor-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cp-editor-head h2 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.cp-editor-body {
+  flex: 1 1 auto;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cp-editor-foot {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+
+/* --- Popup footer ------------------------------------------------------ */
+
+.popup-foot {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 2px;
+}
+
+.popup-setup {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--courseview-text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--cp-dur-fade) var(--cp-fade), color var(--cp-dur-fade) var(--cp-fade);
+}
+
+.popup-setup:hover {
+  background: var(--cp-fill);
+  color: var(--courseview-text-primary);
+}
+
+/* --- One press, everywhere ------------------------------------------ */
+/* Same rule as the content styles (src/content/styles.css): buttons press
+   in on the press spring, rows deepen their fill, text links dim. The
+   transition list covers every property these controls already faded. */
+:is(.primary-button, .secondary-button, .sp-pill-btn, .sp-segment, .popup-open, .popup-setup, .theme-open-button, .theme-mode-button, .theme-choice, .icon-button),
+:is(.sp-accordion-header, .sp-toggle-row, .debug-toggle-button, .sp-theme-item, .cp-disclosure-toggle, .cp-select-trigger, .cp-select-list > button),
+.sp-reset-link {
+  transition:
+    background-color var(--cp-dur-fade) var(--cp-fade),
+    border-color var(--cp-dur-fade) var(--cp-fade),
+    color var(--cp-dur-fade) var(--cp-fade),
+    opacity var(--cp-dur-fade) var(--cp-fade),
+    box-shadow var(--cp-dur-settle) var(--cp-spring-settle),
+    scale var(--cp-press-dur, var(--cp-dur-settle)) var(--cp-press-ease, var(--cp-spring-settle));
+}
+
+:is(.primary-button, .secondary-button, .sp-pill-btn, .sp-segment, .popup-open, .popup-setup, .theme-open-button, .theme-mode-button, .theme-choice, .icon-button):active:not(:disabled),
+:is(.sp-accordion-header, .sp-toggle-row, .debug-toggle-button, .sp-theme-item, .cp-disclosure-toggle, .cp-select-trigger, .cp-select-list > button):active,
+.sp-reset-link:active {
+  --cp-press-dur: var(--cp-dur-press);
+  --cp-press-ease: var(--cp-spring-press);
+}
+
+:is(.primary-button, .secondary-button, .sp-pill-btn, .sp-segment, .popup-open, .popup-setup, .theme-open-button, .theme-mode-button, .theme-choice, .icon-button):active:not(:disabled) {
+  scale: 0.97;
+}
+
+:is(.sp-accordion-header, .sp-toggle-row, .debug-toggle-button, .sp-theme-item, .cp-disclosure-toggle, .cp-select-trigger, .cp-select-list > button):active {
+  background-color: color-mix(in srgb, var(--courseview-text-primary) 9%, transparent);
+}
+
+.sp-reset-link:active {
+  opacity: 0.68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.primary-button, .secondary-button, .sp-pill-btn, .sp-segment, .popup-open, .popup-setup, .theme-open-button, .theme-mode-button, .theme-choice, .icon-button):active:not(:disabled),
+  .sp-palette-swatch:active {
+    scale: none;
+    transform: none;
+  }
+
+  .spin {
+    animation: none;
+  }
+}

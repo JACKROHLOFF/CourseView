@@ -1,0 +1,630 @@
+/*
+ * First-run setup. Same tokens as the popup (global.css) and the motion
+ * system (src/lib/motion.ts). The page background is the skin's own
+ * backdrop for the current choices, so the page previews them too.
+ */
+/* global.css sizes html/body/#root for the 320px popup; this is a full tab. */
+html,
+body,
+#root {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  overflow: visible;
+}
+
+html,
+#root {
+  background: transparent;
+}
+
+body {
+  background: var(--setup-backdrop, var(--courseview-background-primary));
+  background-attachment: fixed;
+  color: var(--courseview-text-primary);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Color changes are not physical: the fade curve, a little longer for a whole page. */
+  transition: background var(--setup-dur-wash) var(--cp-fade);
+}
+
+:root {
+  /* A page-sized color change reads best a little slower than a control's fade. */
+  --setup-dur-wash: calc(var(--cp-dur-fade) * 2.5);
+  /* Sections and preview cards settle in one after another, this far apart. */
+  --setup-stagger: 30ms;
+}
+
+.setup-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 540px) minmax(280px, 400px);
+  gap: 36px;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity var(--cp-dur-fade) var(--cp-fade);
+}
+
+.setup-shell[data-ready] {
+  opacity: 1;
+}
+
+@media (max-width: 820px) {
+  .setup-shell {
+    grid-template-columns: minmax(0, 540px);
+  }
+
+  .setup-preview {
+    display: none;
+  }
+}
+
+/* --- The card: one sheet of glass resting on the backdrop ----------- */
+
+.setup-card {
+  position: relative;
+  padding: 22px 24px 18px;
+  border-radius: 22px;
+  background: var(--cp-surface);
+  -webkit-backdrop-filter: var(--cp-surface-filter);
+  backdrop-filter: var(--cp-surface-filter);
+  box-shadow: var(--cp-glass-highlight), var(--cp-elev-3);
+  overflow: hidden;
+  animation: setup-arrive var(--cp-dur-glide) var(--cp-spring-glide) backwards;
+}
+
+@keyframes setup-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.setup-mark {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  color: var(--courseview-text-secondary);
+}
+
+/* --- Steps: the old one falls away, the new one settles in ---------- */
+
+.setup-step {
+  animation: setup-step-in var(--cp-dur-settle) var(--cp-spring-settle) backwards;
+}
+
+.setup-step[data-dir="back"] {
+  animation-name: setup-step-in-back;
+}
+
+.setup-step.is-leaving {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition:
+    opacity var(--cp-dur-fall) var(--cp-fall),
+    transform var(--cp-dur-fall) var(--cp-fall);
+}
+
+.setup-step[data-dir="back"].is-leaving {
+  transform: translateX(18px);
+}
+
+@keyframes setup-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+}
+
+@keyframes setup-step-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+
+.setup-step h1 {
+  margin: 0 0 2px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.setup-note {
+  margin: 0 0 14px;
+  color: var(--courseview-text-secondary);
+  font-size: 14px;
+}
+
+/* --- Sections: every question on one page ------------------------- */
+
+.setup-section {
+  margin-top: 14px;
+  transition: opacity var(--cp-dur-fade) var(--cp-fade);
+  animation: setup-step-in var(--cp-dur-settle) var(--cp-spring-settle) backwards;
+  animation-delay: calc(var(--setup-i, 0) * var(--setup-stagger));
+}
+
+.setup-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.setup-section h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.setup-section-value {
+  color: var(--courseview-text-secondary);
+  font-weight: 600;
+}
+
+.setup-section-hint {
+  margin: 0;
+  color: var(--courseview-text-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Background only shows on restyled pages: quieter, still choosable. */
+.setup-section.is-muted .setup-choices {
+  opacity: 0.55;
+}
+
+/* --- Tiles: press in on the press spring; the ring settles ---------- */
+
+.setup-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  transition: opacity var(--cp-dur-fade) var(--cp-fade);
+}
+
+.setup-choices[data-variant="swatch"] {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.setup-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 74px;
+  padding: 11px 8px 9px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cp-fill);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 60%, transparent),
+    var(--cp-elev-1);
+  color: var(--courseview-text-primary);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    box-shadow var(--cp-dur-settle) var(--cp-spring-settle),
+    transform var(--cp-dur-settle) var(--cp-spring-settle);
+}
+
+.setup-tile:hover {
+  background: var(--cp-fill-hover);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--courseview-border-strong) 85%, transparent),
+    var(--cp-elev-2);
+  transform: translateY(-1px);
+}
+
+.setup-tile:active {
+  transform: scale(0.97);
+  transition-duration: var(--cp-dur-fade), var(--cp-dur-press), var(--cp-dur-press);
+  transition-timing-function: var(--cp-fade), var(--cp-spring-press), var(--cp-spring-press);
+}
+
+.setup-tile.is-selected {
+  background: var(--cp-raised);
+  box-shadow:
+    inset 0 0 0 2px var(--courseview-action-primary-bg),
+    var(--cp-elev-2);
+}
+
+.setup-tile:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--courseview-focus-outline) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.setup-tile-visual {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  color: var(--courseview-text-secondary);
+}
+
+.setup-tile.is-selected .setup-tile-visual {
+  color: var(--courseview-action-primary-bg);
+}
+
+.setup-tile-label {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.setup-tile-hint {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--courseview-text-muted);
+}
+
+.setup-tile-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--courseview-action-primary-bg);
+  color: var(--courseview-text-on-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity var(--cp-dur-fade) var(--cp-fade),
+    transform var(--cp-dur-drop) var(--cp-spring-drop);
+}
+
+/* The check snaps on with the drop spring: the one place a toggle overshoots. */
+.setup-tile.is-selected .setup-tile-check {
+  opacity: 1;
+  transform: none;
+}
+
+/* Swatch tiles: just the color, square, with the same press and check. */
+.setup-choices[data-variant="swatch"] .setup-tile {
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.setup-choices[data-variant="swatch"] .setup-tile-visual {
+  height: auto;
+}
+
+.setup-choices[data-variant="swatch"] .setup-tile-check {
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+}
+
+.setup-choices[data-variant="chip"] .setup-tile {
+  min-height: 64px;
+  padding-top: 9px;
+}
+
+.setup-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), var(--cp-elev-1);
+}
+
+.setup-backdrop-chip {
+  width: 52px;
+  height: 26px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Actions ---------------------------------------------------------- */
+
+.setup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.setup-primary,
+.setup-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--cp-dur-fade) var(--cp-fade),
+    transform var(--cp-dur-settle) var(--cp-spring-settle);
+}
+
+.setup-primary {
+  background: var(--courseview-action-primary-bg);
+  color: var(--courseview-text-on-accent);
+  box-shadow: var(--cp-elev-1);
+}
+
+.setup-primary:hover {
+  background: var(--courseview-action-primary-hover);
+}
+
+.setup-back {
+  margin-right: auto;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--courseview-text-secondary);
+}
+
+.setup-back:hover {
+  background: var(--cp-fill);
+}
+
+.setup-primary:active,
+.setup-back:active {
+  transform: scale(0.96);
+  transition-duration: var(--cp-dur-fade), var(--cp-dur-press);
+  transition-timing-function: var(--cp-fade), var(--cp-spring-press);
+}
+
+.setup-primary:focus-visible,
+.setup-back:focus-visible,
+.setup-skip:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--courseview-focus-outline) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.setup-skip {
+  display: block;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--courseview-text-muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.setup-skip {
+  border-radius: 999px;
+  transition: color var(--cp-dur-fade) var(--cp-fade), opacity var(--cp-dur-fade) var(--cp-fade);
+}
+
+.setup-skip:hover {
+  color: var(--courseview-text-primary);
+}
+
+.setup-skip:active {
+  opacity: 0.68;
+}
+
+.setup-more {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--courseview-text-secondary);
+  interpolate-size: allow-keywords;
+}
+
+.setup-more .cp-disclosure-toggle {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.setup-completion-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.setup-completion-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.setup-completion-navigation > .setup-back {
+  margin-right: 0;
+}
+
+.setup-completion-actions > .setup-more {
+  align-self: stretch;
+  margin-top: 0;
+  text-align: center;
+}
+
+.setup-completion-actions .cp-disclosure-content {
+  text-align: left;
+}
+
+.setup-completion-actions .cp-disclosure-content p {
+  margin: 12px 0 0;
+}
+
+/* --- Preview: a small Brightspace page in the skin's colors --------- */
+
+.setup-preview {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--pv-page);
+  box-shadow: var(--cp-elev-3), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  color: var(--pv-text);
+  font-size: 11px;
+  transition: background var(--setup-dur-wash) var(--cp-fade);
+  animation: setup-arrive var(--cp-dur-glide) var(--cp-spring-glide) calc(var(--setup-stagger) * 2) backwards;
+}
+
+.pv-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 14px;
+  background: var(--pv-nav);
+  -webkit-backdrop-filter: var(--pv-filter);
+  backdrop-filter: var(--pv-filter);
+}
+
+.pv-logo {
+  width: 54px;
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--pv-text) 70%, transparent);
+}
+
+.pv-nav-pill {
+  flex: 1;
+}
+
+.pv-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pv-text) 25%, transparent);
+}
+
+.pv-band {
+  display: flex;
+  gap: 14px;
+  padding: 6px 14px;
+  background: var(--pv-band);
+  color: var(--pv-on-band);
+  font-weight: 650;
+}
+
+.pv-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+
+.pv-card,
+.pv-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px;
+  border-radius: var(--pv-radius);
+  background: var(--pv-card);
+  -webkit-backdrop-filter: var(--pv-filter);
+  backdrop-filter: var(--pv-filter);
+  box-shadow: var(--cp-elev-1);
+  transition: background var(--setup-dur-wash) var(--cp-fade);
+  animation: cp-preview-settle var(--cp-dur-settle) var(--cp-spring-settle) backwards;
+}
+
+.pv-card:nth-child(2) {
+  animation-delay: var(--setup-stagger);
+}
+
+.pv-sheet {
+  grid-column: 1 / -1;
+  gap: 6px;
+  background: var(--pv-reading);
+  animation-delay: calc(var(--setup-stagger) * 2);
+}
+
+/* Each change sets the cards down again, gently: a nudge, not a bounce. */
+@keyframes cp-preview-settle {
+  from {
+    transform: translateY(4px);
+  }
+}
+
+.pv-image {
+  height: 42px;
+  border-radius: calc(var(--pv-radius) - 3px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pv-band) 55%, transparent), color-mix(in srgb, var(--pv-text) 12%, transparent));
+}
+
+.pv-card i,
+.pv-row em {
+  color: var(--pv-subtle);
+  font-style: normal;
+}
+
+.pv-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--pv-line);
+}
+
+.pv-row em {
+  margin-left: auto;
+}
+
+.pv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #198754;
+}
+
+.setup-preview figcaption {
+  padding: 0 14px 12px;
+  color: var(--pv-subtle);
+  font-size: 11.5px;
+}
+
+/* Reduced motion: nothing moves at all, it just changes. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --setup-stagger: 0ms;
+  }
+
+  .setup-card,
+  .setup-preview,
+  .setup-step,
+  .setup-section,
+  .pv-card,
+  .pv-sheet {
+    animation: none;
+  }
+
+  .setup-step.is-leaving,
+  .setup-tile:hover,
+  .setup-tile:active,
+  .setup-primary:active,
+  .setup-back:active {
+    transform: none;
+  }
+
+  .setup-tile-check {
+    transform: none;
+  }
+}

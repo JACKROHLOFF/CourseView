@@ -1,0 +1,160 @@
+.cp-disclosure-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--cp-fill);
+  box-shadow: inset 0 0 0 1px var(--courseview-border-subtle);
+  color: var(--courseview-text-secondary);
+  transition: background var(--cp-dur-fade) var(--cp-fade), transform var(--cp-dur-press) var(--cp-spring-press);
+}
+
+button[aria-expanded="true"] > .cp-disclosure-mark {
+  background: var(--cp-fill-hover);
+  color: var(--courseview-text-primary);
+}
+
+button:active > .cp-disclosure-mark {
+  transform: scale(0.94);
+}
+
+.cp-disclosure-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cp-fill);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--cp-dur-fade) var(--cp-fade);
+}
+
+.cp-disclosure-toggle:hover {
+  background: var(--cp-fill-hover);
+}
+
+.cp-disclosure-toggle:focus-visible {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: 2px;
+}
+
+.cp-disclosure-content {
+  height: 0;
+  overflow: clip;
+  interpolate-size: allow-keywords;
+  transition: height var(--cp-dur-glide) var(--cp-spring-glide);
+}
+
+.cp-disclosure.is-open > .cp-disclosure-content {
+  height: auto;
+}
+
+.cp-select-field {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  min-width: 0;
+}
+
+.cp-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--cp-glass-radius-sm, 8px);
+  background: var(--cp-fill);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cp-select-trigger > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-select-action {
+  color: var(--courseview-text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cp-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cp-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--cp-glass-radius-sm, 8px);
+  background: var(--cp-surface-strong);
+  box-shadow: var(--cp-glass-highlight), var(--cp-elev-1);
+  animation: cp-rise var(--cp-dur-glide) var(--cp-spring-glide) backwards;
+}
+
+.cp-select-list > button {
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.cp-select-list > button:hover,
+.cp-select-list > button[aria-selected="true"],
+.cp-select-trigger:hover:not(:disabled) {
+  background: var(--cp-fill-hover);
+}
+
+.cp-select-trigger:focus-visible,
+.cp-select-list > button:focus-visible {
+  outline: 2px solid var(--courseview-focus-outline);
+  outline-offset: 2px;
+}
+
+/* --- Presence: exits fall away -------------------------------------- */
+/* src/content/features/shared/presence.ts keeps a closing menu or panel
+   mounted for this. Exits are shorter than entrances and accelerate away
+   (FALL); the element stops taking pointer events at once. Doubled
+   attribute: wins over a component's own single-class entrance. */
+[data-presence][data-presence="closing"] {
+  pointer-events: none;
+  animation: cp-fall-away var(--cp-dur-fall) var(--cp-fall) forwards;
+}
+
+@keyframes cp-fall-away {
+  to {
+    opacity: 0;
+    transform: var(--cp-exit-transform, translateY(4px));
+  }
+}

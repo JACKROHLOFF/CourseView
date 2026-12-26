@@ -1,0 +1,70 @@
+/*
+ * CourseView Brightspace skin: static part. Selector-specific rules are
+ * generated from surfaces.ts (see stylesheet.ts). Everything is inside
+ * @layer courseview-skin and scoped under html[data-cp-skin], so removing
+ * that attribute (or the <style>) restores the stock page.
+ *
+ * Declarations are !important on purpose: inside a layer that is what lets
+ * them beat D2L's unlayered rules (see stylesheet.ts).
+ */
+@layer courseview-skin {
+  html[data-cp-skin] {
+    --cp-skin-blur: 26px !important;
+    --cp-skin-saturate: 180% !important;
+    --cp-skin-radius-card: 18px !important;
+    --cp-skin-radius-reading: 12px !important;
+  }
+
+  html[data-cp-skin="glass"] {
+    --cp-skin-surface: var(--cp-skin-glass) !important;
+    --cp-skin-nav-surface: var(--cp-skin-nav-glass) !important;
+    --cp-skin-band-surface: var(--cp-skin-band-glass) !important;
+    --cp-skin-reading-surface: var(--cp-skin-reading) !important;
+    --cp-skin-filter: blur(var(--cp-skin-blur)) saturate(var(--cp-skin-saturate)) !important;
+  }
+
+  /* Tint: same layout and colors, opaque, no blur. Used for Solid, for
+     "Glass on Brightspace" off, and when a page goes over the blur budget. */
+  html[data-cp-skin="tint"] {
+    --cp-skin-surface: var(--cp-skin-solid) !important;
+    --cp-skin-nav-surface: var(--cp-skin-solid) !important;
+    --cp-skin-band-surface: var(--cp-skin-band-solid) !important;
+    --cp-skin-reading-surface: var(--cp-skin-solid) !important;
+    --cp-skin-filter: none !important;
+  }
+
+  /* My Courses cards: the reading surface in dark (a white card on navy
+     glares), the widget's own surface in light (90% white read as stock). */
+  html[data-cp-skin] {
+    --cp-skin-course-card: var(--cp-skin-reading-surface) !important;
+  }
+
+  html[data-cp-skin][data-cp-tone="light"] {
+    color-scheme: light !important;
+    --cp-skin-course-card: var(--cp-skin-surface) !important;
+  }
+
+  html[data-cp-skin][data-cp-tone="dark"] {
+    color-scheme: dark !important;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    html[data-cp-skin] {
+      --cp-skin-surface: var(--cp-skin-solid) !important;
+      --cp-skin-nav-surface: var(--cp-skin-solid) !important;
+      --cp-skin-band-surface: var(--cp-skin-band-solid) !important;
+      --cp-skin-reading-surface: var(--cp-skin-solid) !important;
+      --cp-skin-filter: none !important;
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-cp-skin] {
+      --cp-skin-surface: var(--cp-skin-solid) !important;
+      --cp-skin-nav-surface: var(--cp-skin-solid) !important;
+      --cp-skin-band-surface: var(--cp-skin-band-solid) !important;
+      --cp-skin-reading-surface: var(--cp-skin-solid) !important;
+      --cp-skin-filter: none !important;
+    }
+  }
+}
