@@ -56,4 +56,4 @@ No keys or environment variables are needed.
 
 ---
 
-Independent of USC and D2L. Brightspace is a trademark of D2L Corporation. Check official grades in Brightspace. `package.json` lists the MIT license; a license file has not been added yet.
+Independent of USC and D2L. Brightspace is a trademark of D2L Corporation. Check official grades in Brightspace. MIT license, as listed in `package.json`.
