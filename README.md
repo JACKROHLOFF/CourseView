@@ -4,7 +4,7 @@ A Chrome extension that puts USC course materials, deadlines and grades in one v
 
 Status: Active, version 0.1.0. USC only.
 
-<!-- Screenshot: the Brightspace home page with CourseView on, showing the To Do list and course cards. Use a test account, or blur names, grades and course titles. Save it as docs/dashboard.png and replace this comment with ![CourseView on the Brightspace home page](docs/dashboard.png) -->
+![CourseView setup page, with a preview of Brightspace beside the choices](docs/setup.png)
 
 ## What it does
 
