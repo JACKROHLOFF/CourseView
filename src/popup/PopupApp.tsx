@@ -133,7 +133,7 @@ export function PopupApp() {
   return (
     <main className="popup-shell">
       <header className="popup-head">
-        <span className="mark">CP</span>
+        <span className="mark">CV</span>
         <h1>CourseView</h1>
         <button
           className="popup-open"

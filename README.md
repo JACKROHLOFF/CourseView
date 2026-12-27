@@ -4,7 +4,9 @@ A Chrome extension that puts USC course materials, deadlines and grades in one v
 
 Status: Active, version 0.1.0. USC only.
 
-![CourseView setup page, with a preview of Brightspace beside the choices](docs/setup.png)
+![Brightspace home page on the left, and the CourseView home and class pages on the right](docs/before-after.png)
+
+Classes and grades shown are made up.
 
 ## What it does
 
@@ -13,6 +15,10 @@ Status: Active, version 0.1.0. USC only.
 - Downloads a class's files with their folders.
 - Lets you rename or hide classes and jump between them.
 - Changes how Brightspace looks, with nine color themes, dark mode and custom colors.
+
+<img src="docs/popup.png" width="320" alt="CourseView popup, with light and dark modes and color themes">
+
+![CourseView setup page, with a preview of Brightspace beside the choices](docs/setup.png)
 
 ## How it works
 
